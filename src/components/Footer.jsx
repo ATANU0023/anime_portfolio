@@ -1,73 +1,83 @@
 import React from 'react';
-import { ArrowUp, Heart, Terminal, Shield } from 'lucide-react';
-import SakugaButton from './sakuga/SakugaButton';
-import { sakugaSound } from './sakuga/SakugaSound';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 export default function Footer() {
   const scrollToTop = () => {
-    sakugaSound.playSlash();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <footer className="relative border-t-2 border-black bg-zinc-950 py-12 text-zinc-400 font-mono text-xs">
-      {/* Anime Speedlines accent top line */}
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#ff3366] via-[#00f0ff] to-[#ffe600]" />
-
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
-          
-          {/* Identity */}
-          <div className="space-y-1 text-center sm:text-left">
-            <div className="flex items-center justify-center sm:justify-start gap-2">
-              <span className="font-anime text-2xl text-white tracking-wider">
-                {PORTFOLIO_DATA.personal.name}
-              </span>
-              <span className="font-jp text-[10px] text-[#ff3366] font-bold">
-                {PORTFOLIO_DATA.personal.kanjiName}
-              </span>
+    <footer className="on-ink py-12 px-[var(--gut)]">
+      <div className="mx-auto max-w-7xl space-y-8">
+        {/* Colophon Banner */}
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-current/20 pb-6">
+          <div className="flex items-center gap-3">
+            <span className="brand-mark-clip grid place-items-center w-9 h-9 bg-[var(--paper)] text-[var(--ink)] display text-lg">
+              AP
+            </span>
+            <div>
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.14em]">
+                Volume 01 Complete
+              </p>
+              <p className="font-mono text-[11px] opacity-65">
+                {PORTFOLIO_DATA.personal.name} · Backend &amp; AI Systems
+              </p>
             </div>
-            <p className="text-zinc-500 text-[11px]">
-              Engineered with Node.js mindset • Anime micro-physics powered by Sakuga-VFX principles
-            </p>
           </div>
 
-          {/* Quick links & Back to Top */}
-          <div className="flex items-center gap-4">
-            <SakugaButton
-              size="sm"
-              variant="ghost"
-              soundType="slash"
-              sfxText="跳躍!"
-              icon={ArrowUp}
-              onClick={scrollToTop}
-            >
-              Top of Scroll
-            </SakugaButton>
-          </div>
-
+          <span className="font-mono text-xs uppercase tracking-[0.16em] opacity-70">
+            End of Volume 01
+          </span>
         </div>
 
-        {/* Bottom Credits & Sakuga acknowledgment */}
-        <div className="mt-8 border-t border-zinc-900 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-zinc-600 text-[10px]">
-          <div>
-            © {new Date().getFullYear()} {PORTFOLIO_DATA.personal.name}. All Guild Rights Reserved.
-          </div>
-          <div className="flex items-center gap-2">
-            <span>Special credit to</span>
+        {/* Bottom Bar */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs opacity-80">
+          <span>
+            © {new Date().getFullYear()} {PORTFOLIO_DATA.personal.name} · Editorial Portfolio
+          </span>
+
+          <div className="flex flex-wrap items-center justify-center gap-6">
             <a
-              href="https://github.com/finktheartist/sakuga-vfx"
+              href={PORTFOLIO_DATA.personal.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#00f0ff] hover:underline font-bold"
+              className="hover:text-[var(--accent-hi)] transition-colors"
             >
-              sakuga-vfx by Justin Finkelman
+              GitHub ↗
             </a>
-            <span>for anime interaction inspiration.</span>
+            <a
+              href={PORTFOLIO_DATA.personal.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[var(--accent-hi)] transition-colors"
+            >
+              LinkedIn ↗
+            </a>
+            <a
+              href={PORTFOLIO_DATA.personal.x}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[var(--accent-hi)] transition-colors"
+            >
+              X ↗
+            </a>
+            <a
+              href={PORTFOLIO_DATA.personal.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[var(--accent-hi)] transition-colors"
+            >
+              Facebook ↗
+            </a>
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="hover:text-[var(--accent-hi)] transition-colors cursor-pointer"
+            >
+              Back to top ↑
+            </button>
           </div>
         </div>
-
       </div>
     </footer>
   );

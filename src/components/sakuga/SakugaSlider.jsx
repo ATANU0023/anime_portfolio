@@ -47,13 +47,13 @@ export default function SakugaSlider({
 
   return (
     <div className="space-y-3 font-mono select-none">
-      <div className="flex justify-between items-center text-xs font-bold uppercase tracking-wider text-zinc-300">
+      <div className="flex justify-between items-center text-xs font-bold uppercase tracking-wider text-[var(--ink)]">
         <span>{label}</span>
-        <span className="font-mono text-sm font-black text-[#00f0ff]">{val}%</span>
+        <span className="font-mono text-sm font-black text-[var(--accent)]">{val}%</span>
       </div>
 
       {/* Official sakuga-slider component container */}
-      <div className="py-2 w-full flex justify-center [filter:drop-shadow(0_4px_8px_rgba(0,0,0,0.5))]">
+      <div className="py-2 w-full flex justify-center">
         <sakuga-slider
           ref={sliderRef}
           value={val}
@@ -63,19 +63,19 @@ export default function SakugaSlider({
           label={label}
           style={{
             '--sk-slider-width': '100%',
-            '--sk-pri': '#ff3366',
-            '--sk-acc': '#00f0ff',
-            '--sk-ink': '#000000',
-            '--sk-card': '#ffffff',
-            '--sk-bw': '3px',
+            '--sk-pri': 'var(--accent)',
+            '--sk-acc': 'var(--ink)',
+            '--sk-ink': 'var(--ink)',
+            '--sk-card': 'var(--paper)',
+            '--sk-bw': '2.5px',
             width: '100%',
             display: 'block',
           }}
         />
       </div>
 
-      <p className="font-mono text-[11px] text-zinc-400">
-        {subtext}: <span className="font-bold text-[#00f0ff]">{val * 120} req/sec</span>
+      <p className="font-mono text-[11px] text-[var(--mute)]">
+        {subtext}: <span className="font-bold text-[var(--accent)]">{val * 120} req/sec</span>
       </p>
     </div>
   );

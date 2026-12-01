@@ -1,55 +1,30 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
+import { motion } from 'framer-motion';
 
 /**
- * ScrollReveal - High-performance IntersectionObserver wrapper
- * that triggers an anime slash-in reveal animation when scrolled into view.
+ * ScrollReveal - Framer Motion viewport reveal wrapper
+ * Replays cleanly when scrolling into view with smooth spring-like easing.
  */
 export default function ScrollReveal({
   children,
   className = '',
   delay = 0,
+  yOffset = 38,
+  once = false,
 }) {
-  const [isVisible, setIsVisible] = useState(false);
-  const ref = useRef(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(entry.target);
-        }
-      },
-      {
-        threshold: 0.1,
-        rootMargin: '0px 0px -40px 0px',
-      }
-    );
-
-    if (ref.current) {
-      observer.observe(ref.current);
-    }
-
-    return () => {
-      if (ref.current) observer.unobserve(ref.current);
-    };
-  }, []);
-
   return (
-    <div
-      ref={ref}
-      style={{
-        transitionDuration: '700ms',
-        transitionDelay: `${delay}ms`,
-        transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
+    <motion.div
+      initial={{ opacity: 0, y: yOffset, scale: 0.985 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once, amount: 0.08 }}
+      transition={{
+        duration: 0.55,
+        delay: delay / 1000,
+        ease: [0.16, 1, 0.3, 1],
       }}
-      className={`transition-all ${
-        isVisible
-          ? 'opacity-100 translate-y-0 skew-x-0'
-          : 'opacity-0 translate-y-8 -skew-x-1'
-      } ${className}`}
+      className={className}
     >
       {children}
-    </div>
+    </motion.div>
   );
 }

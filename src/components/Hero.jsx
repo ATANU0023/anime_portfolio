@@ -1,217 +1,276 @@
-import React, { useState } from 'react';
-import confetti from 'canvas-confetti';
-import { Terminal, Shield, Zap, Flame, ExternalLink, Code2, ArrowDown, Sparkles } from 'lucide-react';
+import React, { useRef, lazy, Suspense } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import SakugaButton from './sakuga/SakugaButton';
-import SakugaBadge from './sakuga/SakugaBadge';
-import { sakugaSound } from './sakuga/SakugaSound';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 
-export default function Hero() {
-  const [powerMode, setPowerMode] = useState(false);
-  const [bankaiText, setBankaiText] = useState('RELEASE BANKAI // 卍解');
+const DesktopPC3D = lazy(() => import('./DesktopPC3D'));
 
-  const triggerBankai = () => {
-    sakugaSound.playCharge();
-    setTimeout(() => {
-      sakugaSound.playVictory();
-      // Burst confetti
-      confetti({
-        particleCount: 90,
-        spread: 100,
-        origin: { y: 0.6 },
-        colors: ['#ff3366', '#00f0ff', '#ffe600', '#ffffff'],
-      });
-    }, 280);
+const MARQUEE_ITEMS = [
+  'Node.js',
+  'Express.js',
+  'MongoDB',
+  'TypeScript',
+  'REST APIs',
+  'AI Workflows',
+  'React.js',
+  'Next.js',
+  'Docker',
+  'PostgreSQL',
+  'Hono.js',
+  'NestJS',
+];
 
-    setPowerMode(!powerMode);
-    setBankaiText(!powerMode ? 'MAXIMUM DOMAIN ACTIVE // 領域展開' : 'RELEASE BANKAI // 卍解');
-  };
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.09, delayChildren: 0.08 },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 26 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
+  },
+};
+
+export default function Hero({ onOpenCV }) {
+  const heroRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+
+  // Scroll-linked parallax transforms
+  const titleY = useTransform(scrollYProgress, [0, 1], [0, 90]);
+  const titleOpacity = useTransform(scrollYProgress, [0, 0.78], [1, 0.15]);
+  const rightCardY = useTransform(scrollYProgress, [0, 1], [0, 55]);
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '16%']);
+
+  const nameParts = PORTFOLIO_DATA.personal.name.split(' ');
+  const firstName = nameParts[0] || 'ATANU';
+  const lastName = nameParts.slice(1).join(' ') || 'PRAMANIK';
 
   return (
-    <section
-      id="hero"
-      className="relative flex min-h-screen flex-col justify-center overflow-hidden pt-24 pb-16 bg-transparent"
-    >
-      <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
+    <>
+      <section
+        ref={heroRef}
+        id="hero"
+        className="relative isolate min-h-[100svh] bg-[var(--accent)] text-white px-[var(--gut)] pt-[calc(var(--bar-h)+2.5rem)] pb-[clamp(3.5rem,7svh,5.5rem)] flex items-center overflow-hidden"
+      >
+        {/* Subtle Halftone Dot Texture */}
+        <motion.div
+          style={{
+            y: bgY,
+            backgroundImage: 'radial-gradient(#ffffff 1.25px, transparent 1.4px)',
+            backgroundSize: '8px 8px',
+          }}
+          className="pointer-events-none absolute inset-0 opacity-[0.14]"
+          aria-hidden="true"
+        />
 
-          {/* Main Info Column */}
-          <div className="lg:col-span-8 space-y-6">
+        {/* Light Radial Luminance Glow (Vibrant, Not Dark/Muddy) */}
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(circle at 75% 45%, rgba(255,255,255,0.14) 0%, transparent 52%), linear-gradient(125deg, rgba(10,10,10,0.22) 0%, transparent 55%, rgba(10,10,10,0.24) 100%)',
+          }}
+          aria-hidden="true"
+        />
 
-            {/* Class Rank Badge */}
-            <div className="flex flex-wrap items-center gap-3">
-              <SakugaBadge rank="S" variant="crimson">
-                SPECIAL GRADE ENGINEER
-              </SakugaBadge>
-              <SakugaBadge rank="Special" variant="cyan">
-                LEVEL 24 // CBMO AI
-              </SakugaBadge>
-              <span className="font-jp text-xs text-zinc-500">
-                {PORTFOLIO_DATA.personal.kanjiName}
+        {/* Main 2-Column Hero Grid */}
+        <div className="relative z-10 mx-auto w-full max-w-7xl grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-10">
+
+          {/* LEFT COLUMN: Display Typography, Lede, CTAs & Metadata */}
+          <motion.div
+            style={{ y: titleY, opacity: titleOpacity }}
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+            className="lg:col-span-6 space-y-7 will-change-transform"
+          >
+            <motion.div
+              variants={itemVariants}
+              className="flex flex-wrap items-center gap-x-5 gap-y-2"
+            >
+              <span className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-white">
+                CH. 01 // INTRODUCTION
               </span>
-            </div>
+              <span className="hidden sm:inline-block w-8 h-[2px] bg-white" />
+              <span className="font-mono text-xs uppercase tracking-[0.14em] text-white/90">
+                {PORTFOLIO_DATA.personal.title} · {PORTFOLIO_DATA.personal.location}
+              </span>
+            </motion.div>
 
-            {/* Protagonist Name Heading */}
-            <div className="space-y-2">
-              <h1 className="font-anime text-6xl tracking-wider text-white sm:text-7xl md:text-8xl drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)]">
-                ATANU{' '}
-                <span className="text-[#ff3366]">
-                  PRAMANIK
-                </span>
-              </h1>
-              <p className="font-mono text-lg font-bold uppercase tracking-widest text-[#00f0ff] sm:text-xl drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
-                {PORTFOLIO_DATA.personal.title}
-              </p>
-            </div>
+            <motion.h1
+              variants={itemVariants}
+              className="display text-[clamp(4.25rem,11vw,9.25rem)] leading-[0.89] tracking-tight text-white select-none"
+            >
+              <span className="block">{firstName}</span>
+              <span className="block outline-text-paper sm:ml-[clamp(0rem,3.5vw,4rem)]">
+                {lastName}
+              </span>
+            </motion.h1>
 
-            {/* Quote / Summary with semi-translucent backdrop */}
-            <p className="max-w-2xl font-sans text-base leading-relaxed text-zinc-200 sm:text-lg border-l-4 border-[#ff3366] pl-4 bg-zinc-950/70 backdrop-blur-sm py-3 shadow-[4px_4px_0px_#000000]">
-              {PORTFOLIO_DATA.personal.summary}
-            </p>
+            <motion.p
+              variants={itemVariants}
+              className="font-sans text-[clamp(1.2rem,2vw,1.75rem)] font-medium leading-[1.28] text-white max-w-[32ch]"
+            >
+              {PORTFOLIO_DATA.personal.heroQuote}
+            </motion.p>
 
-            {/* Action Buttons Row */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <a href="#projects" className="inline-block">
-                <SakugaButton
-                  size="md"
-                  variant="primary"
-                  soundType="slash"
-                  icon={Zap}
-                >
-                  Explore Quests
+            <motion.div
+              variants={itemVariants}
+              className="flex flex-wrap items-center gap-3 pt-1"
+            >
+              <a href="#work" className="inline-block">
+                <SakugaButton size="md" variant="paper" soundType="slash">
+                  View Selected Work →
                 </SakugaButton>
               </a>
 
-              <a href="#contact" className="inline-block">
-                <SakugaButton
-                  size="md"
-                  variant="dark"
-                  soundType="blip"
+              <motion.a
+                href="#contact"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                className="btn-editorial btn-editorial--ghost-light"
+              >
+                <span>Start a Project</span>
+              </motion.a>
+
+              {onOpenCV && (
+                <motion.button
+                  type="button"
+                  onClick={onOpenCV}
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="btn-editorial btn-editorial--ghost-light cursor-pointer"
                 >
-                  Guild Transmission
-                </SakugaButton>
-              </a>
+                  <span>Resume / CV ↗</span>
+                </motion.button>
+              )}
+            </motion.div>
 
-              {/* Interactive Bankai / Domain Expansion Button */}
-              <div className="inline-block">
-                <SakugaButton
-                  size="md"
-                  variant={powerMode ? "secondary" : "accent"}
-                  soundType="impact"
-                  onClick={triggerBankai}
-                  icon={Flame}
-                >
-                  {bankaiText}
-                </SakugaButton>
+            <motion.dl
+              variants={itemVariants}
+              className="font-mono text-xs leading-relaxed text-white space-y-2 border-t border-white/30 pt-5 max-w-xl"
+            >
+              <div className="grid grid-cols-[5.5rem_1fr] gap-2">
+                <dt className="uppercase tracking-[0.12em] text-white/75 font-semibold">Guild</dt>
+                <dd className="font-semibold">Backend Developer @ CBMO AI</dd>
               </div>
+              <div className="grid grid-cols-[5.5rem_1fr] gap-2">
+                <dt className="uppercase tracking-[0.12em] text-white/75 font-semibold">Stack</dt>
+                <dd className="font-semibold">Node.js · Express · MongoDB · AI Workflows</dd>
+              </div>
+              <div className="grid grid-cols-[5.5rem_1fr] gap-2">
+                <dt className="uppercase tracking-[0.12em] text-white/75 font-semibold">Status</dt>
+                <dd className="font-semibold">Available for hire · 2+ Years Exp</dd>
+              </div>
+            </motion.dl>
+          </motion.div>
+
+          {/* RIGHT COLUMN: Rotating Mandala + Interactive 3D Editorial Volume Cover */}
+          <motion.div
+            style={{ y: rightCardY }}
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.65, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-6 relative flex items-center justify-center py-2 lg:-mr-10"
+          >
+            {/* Rotating Concentric Calligraphy Mandala Behind Card */}
+            <div
+              className="pointer-events-none absolute inset-0 flex items-center justify-center select-none"
+              aria-hidden="true"
+            >
+              <motion.svg
+                viewBox="0 0 400 400"
+                className="w-[460px] h-[460px] sm:w-[580px] sm:h-[580px] lg:w-[660px] lg:h-[660px] opacity-35"
+                animate={{ rotate: 360 }}
+                transition={{ repeat: Infinity, ease: 'linear', duration: 55 }}
+              >
+                <circle cx="200" cy="200" r="186" fill="none" stroke="white" strokeWidth="1.5" strokeDasharray="6 6" />
+                <circle cx="200" cy="200" r="152" fill="none" stroke="white" strokeWidth="2" />
+                <circle cx="200" cy="200" r="118" fill="none" stroke="white" strokeWidth="1.5" strokeDasharray="10 5" />
+                <defs>
+                  <path id="heroRing1" d="M 200,200 m -164,0 a 164,164 0 1,1 328,0 a 164,164 0 1,1 -328,0" />
+                  <path id="heroRing2" d="M 200,200 m -128,0 a 128,128 0 1,1 256,0 a 128,128 0 1,1 -256,0" />
+                </defs>
+                <text fill="white" fontSize="13" fontWeight="800" letterSpacing="5" className="font-jp">
+                  <textPath href="#heroRing1">
+                    領域展開 • 電脳無双 • 奥義開眼 • 限界突破 • 系統稼働 • 構造美 •
+                  </textPath>
+                </text>
+                <text fill="white" fontSize="10" fontWeight="700" letterSpacing="6" className="font-mono">
+                  <textPath href="#heroRing2">
+                    NODE.JS • EXPRESS • MONGODB • AI WORKFLOWS • REST APIS •
+                  </textPath>
+                </text>
+              </motion.svg>
             </div>
 
-            {/* Live Status Indicators */}
-            <div className="flex flex-wrap items-center gap-6 pt-4 font-mono text-xs text-zinc-300">
-              <div className="flex items-center gap-2 bg-black/60 px-3 py-1 border border-zinc-800">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
-                </span>
-                <span>Active Status: Available for Missions</span>
-              </div>
-              <div className="flex items-center gap-2 bg-black/60 px-3 py-1 border border-zinc-800">
-                <Shield className="h-4 w-4 text-[#00f0ff]" />
-                <span>Base: {PORTFOLIO_DATA.personal.location}</span>
-              </div>
+            {/* Interactive 3D Desktop PC Model */}
+            <div className="relative z-10 w-full">
+              <Suspense
+                fallback={
+                  <div className="h-[440px] sm:h-[560px] lg:h-[680px] flex items-center justify-center">
+                    <span className="border border-white/40 bg-black/40 px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest text-white">
+                      Loading 3D Rig...
+                    </span>
+                  </div>
+                }
+              >
+                <DesktopPC3D />
+              </Suspense>
             </div>
-
-          </div>
-
-          {/* Interactive Anime Avatar / Cyber Status Card */}
-          <div className="lg:col-span-4">
-            <div className="relative mx-auto max-w-sm border-2 border-black bg-zinc-950/90 backdrop-blur-md p-5 shadow-[8px_8px_0px_#ff3366] transition-transform duration-300 hover:scale-[1.02]">
-              {/* Halftone Manga Corner */}
-              <div className="absolute top-2 right-2 font-jp text-[10px] font-black tracking-widest text-[#ffe600]">
-                特級呪術技師
-              </div>
-
-              {/* Character Visual Frame */}
-              <div className="relative aspect-square w-full overflow-hidden border-2 border-zinc-800 bg-[#0d0d1a]/95 flex flex-col items-center justify-center p-4">
-                {/* Anime Speedlines behind avatar */}
-                <div className="absolute inset-0 bg-speedlines opacity-40" />
-
-                {/* Cyber Sigil / Rune with Dual Rotating Rings */}
-                <div className="relative flex h-32 w-32 items-center justify-center">
-                  {/* Outer ring */}
-                  <div className="absolute inset-0 rounded-full border-2 border-dashed border-[#00f0ff]/60 animate-spin-slow" />
-                  {/* Inner ring */}
-                  <div className="absolute inset-3 rounded-full border-2 border-dotted border-[#ff3366]/60 animate-spin" style={{ animationDirection: 'reverse', animationDuration: '8s' }} />
-                  {/* Core icon */}
-                  <div className="relative flex h-16 w-16 items-center justify-center rounded-full bg-black/80 border border-[#ffe600] shadow-[0_0_15px_#ff3366]">
-                    <Code2 className="h-8 w-8 text-[#00f0ff]" />
-                  </div>
-                </div>
-
-                <div className="relative mt-4 text-center">
-                  <p className="font-jp text-xs font-bold text-zinc-400">系統: 電脳領域特化</p>
-                  <p className="font-mono text-sm font-black text-[#00f0ff]">
-                    NODE.JS // REST // AI PIPELINES
-                  </p>
-                </div>
-
-                {/* Power Output Gauge */}
-                <div className="mt-4 w-full space-y-1 font-mono text-[10px]">
-                  <div className="flex justify-between text-zinc-400">
-                    <span>SERVER THROUGHPUT</span>
-                    <span className="text-[#ffe600]">99.9%</span>
-                  </div>
-                  <div className="h-2 w-full border border-black bg-zinc-900">
-                    <div
-                      className="h-full bg-gradient-to-r from-[#ff3366] to-[#00f0ff]"
-                      style={{ width: powerMode ? '100%' : '88%' }}
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Quick Specs table */}
-              <div className="mt-4 space-y-2 border-t border-zinc-800 pt-3 font-mono text-xs">
-                <div className="flex justify-between">
-                  <span className="text-zinc-500">EXPERIENCE:</span>
-                  <span className="font-bold text-white">2+ Years Enterprise</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-zinc-500">CURRENT GUILD:</span>
-                  <span className="font-bold text-[#00f0ff]">CBMO AI</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-zinc-500">SPECIALIZATION:</span>
-                  <span className="font-bold text-[#ff3366]">Backend & AI Workflows</span>
-                </div>
-              </div>
-
-            </div>
-          </div>
+          </motion.div>
 
         </div>
+      </section>
 
-        {/* Bottom Metrics Ticker with semi-transparent blur */}
-        <div className="mt-16 grid grid-cols-2 gap-4 border-2 border-zinc-800 bg-zinc-950/70 backdrop-blur-md p-4 sm:grid-cols-4 shadow-[4px_4px_0px_#000000]">
-          <div className="border-r border-zinc-800/80 pr-4">
-            <p className="font-anime text-3xl text-[#ff3366] sm:text-4xl">2+ YEARS</p>
-            <p className="font-mono text-xs uppercase text-zinc-400">Production Experience</p>
-          </div>
-          <div className="border-r border-zinc-800/80 pr-4">
-            <p className="font-anime text-3xl text-[#00f0ff] sm:text-4xl">100%</p>
-            <p className="font-mono text-xs uppercase text-zinc-400">Scalable Architecture</p>
-          </div>
-          <div className="border-r border-zinc-800/80 pr-4">
-            <p className="font-anime text-3xl text-[#ffe600] sm:text-4xl">MICROSOFT</p>
-            <p className="font-mono text-xs uppercase text-zinc-400">Published Edge Add-on</p>
-          </div>
-          <div>
-            <p className="font-anime text-3xl text-emerald-400 sm:text-4xl">CGPA 8.28</p>
-            <p className="font-mono text-xs uppercase text-zinc-400">B.Tech Computer Science</p>
-          </div>
+      {/* Crisscrossing Dual-Ribbon Editorial Marquee (Seamless Split Seam) */}
+      <div
+        className="relative z-20 py-9 sm:py-11 overflow-hidden select-none pointer-events-none"
+        style={{
+          background: 'linear-gradient(to bottom, var(--accent) 50%, var(--paper) 50%)',
+        }}
+      >
+        {/* Back Dark Ribbon (angled up, scrolling right) */}
+        <div className="w-[106%] -ml-[3%] -rotate-[1.6deg] bg-[#161513] text-[#f5f3ee] border-y-2 border-[var(--ink)] py-4 sm:py-5 shadow-md">
+          <motion.div
+            className="flex w-max items-center gap-7 whitespace-nowrap display text-2xl sm:text-3xl tracking-wide"
+            animate={{ x: ['-50%', '0%'] }}
+            transition={{ repeat: Infinity, ease: 'linear', duration: 28 }}
+          >
+            {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+              <span key={idx} className="flex items-center gap-7">
+                <span>{item}</span>
+                <span className="text-[var(--accent-hi)] text-sm">✦</span>
+              </span>
+            ))}
+          </motion.div>
         </div>
 
+        {/* Front Paper Ribbon (angled down, scrolling left) */}
+        <div className="w-[106%] -ml-[3%] -mt-9 sm:-mt-11 rotate-[1.6deg] bg-[var(--paper)] text-[var(--ink)] border-y-2 border-[var(--ink)] py-4 sm:py-5 shadow-md">
+          <motion.div
+            className="flex w-max items-center gap-7 whitespace-nowrap display text-2xl sm:text-3xl tracking-wide"
+            animate={{ x: ['0%', '-50%'] }}
+            transition={{ repeat: Infinity, ease: 'linear', duration: 26 }}
+          >
+            {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+              <span key={idx} className="flex items-center gap-7">
+                <span>{item}</span>
+                <span className="text-[var(--accent)] text-sm">✦</span>
+              </span>
+            ))}
+          </motion.div>
+        </div>
       </div>
-    </section>
+    </>
   );
 }

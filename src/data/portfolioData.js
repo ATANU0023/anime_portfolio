@@ -9,8 +9,10 @@ export const PORTFOLIO_DATA = {
     location: "Kolkata, India",
     phone: "+91 9093767323",
     email: "atanupramanik506@gmail.com",
-    linkedin: "https://linkedin.com/in/atanu-pramanik-531336221",
+    linkedin: "https://www.linkedin.com/in/atanu-pramanik-531336221/",
     github: "https://github.com/ATANU0023",
+    x: "https://x.com/AtanuPr11783942",
+    facebook: "https://www.facebook.com/atanu.pramanik.372661",
     summary:
       "Software Engineer with 2+ years of experience engineering high-throughput backend systems, resilient REST APIs, and database-driven architectures using Node.js, Express.js, and MongoDB. Proven track record in orchestrating production-grade AI platforms, intelligent automation workflows, and robust marketing technologies.",
     heroQuote: "Crafting scalable distributed systems with the precision of a master's blade.",
@@ -64,8 +66,9 @@ export const PORTFOLIO_DATA = {
         "Collaborated with cross-functional AI/ML teams to operationalize marketing intelligence workflows.",
       ],
       tech: ["Node.js", "Express.js", "MongoDB", "REST APIs", "AI Workflows", "System Design"],
+      previewImage: "/assets/Screenshot 2026-12-01 215414.png",
       links: {
-        live: "https://linkedin.com/in/atanu-pramanik-531336221",
+        live: "https://app.cbmo.ai",
         github: "https://github.com/ATANU0023",
       },
       kanji: "電脳広報陣",
@@ -89,8 +92,9 @@ export const PORTFOLIO_DATA = {
         "Fortified error-handling, rate-limiting, and webhook notification services.",
       ],
       tech: ["Node.js", "Express.js", "MongoDB", "AI Generation", "Content Automation", "REST APIs"],
+      previewImage: "/assets/Screenshot 2026-12-01 220820.png",
       links: {
-        live: "https://linkedin.com/in/atanu-pramanik-531336221",
+        live: "https://app.beeyouniq.pro",
         github: "https://github.com/ATANU0023",
       },
       kanji: "自動創造陣",
@@ -114,6 +118,7 @@ export const PORTFOLIO_DATA = {
         "Officially published and verified on Microsoft Edge Add-ons marketplace.",
       ],
       tech: ["WXT Framework", "TypeScript", "Supabase", "Highlight.js", "Marked", "Chrome/Edge API"],
+      previewImage: "/assets/Screenshot 2026-12-01 221848.png",
       links: {
         live: "https://microsoftedge.microsoft.com/addons",
         github: "https://github.com/ATANU0023",
@@ -139,6 +144,7 @@ export const PORTFOLIO_DATA = {
         "Engineered responsive modern UI with Next.js, TypeScript, and Tailwind CSS.",
       ],
       tech: ["Next.js", "TypeScript", "MongoDB", "Tailwind CSS", "Nodemailer", "Web Scraping", "Cron Jobs"],
+      previewImage: "/assets/Screenshot 2026-12-01 222225.png",
       links: {
         live: "https://github.com/ATANU0023",
         github: "https://github.com/ATANU0023",

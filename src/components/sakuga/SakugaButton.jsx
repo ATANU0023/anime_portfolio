@@ -42,14 +42,32 @@ export default function SakugaButton({
 
   // Map variants to official sakuga-vfx CSS variables
   const colorSchemes = {
+    paper: {
+      '--sk-card': '#ffffff',
+      '--sk-ink': '#0a0a0a',
+      '--sk-btn-line': '#0a0a0a',
+      '--sk-acc': 'var(--accent)',
+      '--sk-btn-sh': '4px 4px 0px #0a0a0a',
+      '--sk-alt-sh': '4px 4px 0px #0a0a0a',
+      '--sk-alt-line': '#0a0a0a',
+    },
+    ink: {
+      '--sk-card': 'var(--ink)',
+      '--sk-ink': 'var(--paper)',
+      '--sk-btn-line': 'var(--ink)',
+      '--sk-acc': 'var(--accent)',
+      '--sk-btn-sh': '4px 4px 0px var(--accent)',
+      '--sk-alt-sh': '4px 4px 0px var(--accent)',
+      '--sk-alt-line': 'var(--ink)',
+    },
     primary: {
-      '--sk-card': '#ff3366',
-      '--sk-ink': '#ffffff',
-      '--sk-btn-line': '#000000',
-      '--sk-acc': '#00f0ff',
-      '--sk-btn-sh': '4px 4px 0px #000000',
-      '--sk-alt-sh': '4px 4px 0px #000000',
-      '--sk-alt-line': '#000000',
+      '--sk-card': 'var(--accent)',
+      '--sk-ink': 'var(--on-accent)',
+      '--sk-btn-line': 'var(--ink)',
+      '--sk-acc': 'var(--ink)',
+      '--sk-btn-sh': '4px 4px 0px var(--ink)',
+      '--sk-alt-sh': '4px 4px 0px var(--ink)',
+      '--sk-alt-line': 'var(--ink)',
     },
     secondary: {
       '--sk-card': '#00f0ff',
