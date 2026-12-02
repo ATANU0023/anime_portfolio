@@ -5,7 +5,7 @@ import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 const EXPERIENCE_ENTRIES = [
   {
-    period: 'SEPT 2024 – MAY 2026',
+    period: 'SEPT 2024 – PRESENT',
     role: 'Backend Developer @ CBMO AI',
     org: 'CBMO AI · MARKETING INTELLIGENCE & BEEYOUNIQ',
     description:

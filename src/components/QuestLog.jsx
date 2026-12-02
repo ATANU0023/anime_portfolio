@@ -16,6 +16,11 @@ const CASE_PIPELINE = {
     { step: '02', title: 'REFINE', desc: 'Rate-limited editorial APIs manage drafts, webhooks & release queues' },
     { step: '03', title: 'PUBLISH', desc: 'Automated multi-channel pipelines distribute across marketing platforms' },
   ],
+  'job-hunt-mcp': [
+    { step: '01', title: 'AUTH', desc: 'GitHub OAuth 2.1 & KV state issue per-user tokens for any MCP client' },
+    { step: '02', title: 'ORCHESTRATE', desc: 'Adzuna job search & Groq LLM power resume & interview prep tools' },
+    { step: '03', title: 'PERSIST', desc: 'Cloudflare D1 isolates saved job applications per authenticated user' },
+  ],
   atenix: [
     { step: '01', title: 'EXTRACT', desc: 'Mozilla Readability parses active webpage DOM cleanly in real time' },
     { step: '02', title: 'QUERY', desc: 'Context-aware WXT extension streams hints & architectural guidance' },
@@ -184,17 +189,19 @@ export default function QuestLog() {
             const num = String(idx + 1).padStart(2, '0');
             const isHovered = hoveredCardId === project.id;
 
-            // Asymmetric column spans: Row 1 (7/5), Row 2 (5/7), Row 3 (12)
-            const spanClass =
-              idx === 0
+            // Asymmetric column spans: alternating 7/5 and 5/7 rows (2 cards side by side)
+            const isEvenRow = Math.floor(idx / 2) % 2 === 0;
+            const isFirstInRow = idx % 2 === 0;
+            const isLastOdd = idx === projects.length - 1 && projects.length % 2 === 1;
+            const spanClass = isLastOdd
+              ? 'lg:col-span-12'
+              : isEvenRow
+              ? isFirstInRow
                 ? 'lg:col-span-7'
-                : idx === 1
-                ? 'lg:col-span-5'
-                : idx === 2
-                ? 'lg:col-span-5'
-                : idx === 3
-                ? 'lg:col-span-7'
-                : 'lg:col-span-12';
+                : 'lg:col-span-5'
+              : isFirstInRow
+              ? 'lg:col-span-5'
+              : 'lg:col-span-7';
 
             // Subtle manga-panel resting angle + hover tilt
             const restAngle = idx % 2 === 0 ? -0.45 : 0.45;

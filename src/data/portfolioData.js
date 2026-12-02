@@ -31,7 +31,7 @@ export const PORTFOLIO_DATA = {
       role: "Backend Developer",
       arc: "The AI Guild Arc",
       company: "CBMO AI",
-      period: "Sept 2024 – May 2026",
+      period: "Sept 2024 – Present",
       status: "Active Guild Mission",
       badge: "S-Rank Mission",
       description:
@@ -98,6 +98,31 @@ export const PORTFOLIO_DATA = {
         github: "https://github.com/ATANU0023",
       },
       kanji: "自動創造陣",
+    },
+    {
+      id: "job-hunt-mcp",
+      title: "Job Hunt MCP",
+      subtitle: "Remote MCP Server on Cloudflare Workers & D1",
+      category: "AI & MCP Infrastructure",
+      year: "2026",
+      featured: true,
+      badge: "Remote MCP Server",
+      status: "Live on Cloudflare Workers",
+      metrics: "8 MCP Tools • GitHub OAuth 2.1 • D1 Isolation",
+      description:
+        "A production remote Model Context Protocol (MCP) server deployed on Cloudflare Workers with GitHub OAuth 2.1, per-user Cloudflare D1 application tracking, Adzuna job search, and Groq-powered resume and interview prep tools.",
+      highlights: [
+        "Built 8 Streamable HTTP MCP tools for job search, application CRUD tracking, resume bullet improvement, and interview question generation.",
+        "Implemented GitHub OAuth 2.1 with @cloudflare/workers-oauth-provider and KV state storage for zero-config client onboarding.",
+        "Enforced per-user data isolation in Cloudflare D1 using authenticated OAuth user IDs across all repository queries.",
+        "Integrated Adzuna Jobs API and Groq LLM API with Zod v4 validation and Vitest unit test coverage.",
+      ],
+      tech: ["TypeScript", "Cloudflare Workers", "Cloudflare D1", "MCP", "OAuth 2.1", "Zod", "Groq API"],
+      links: {
+        live: "https://job-hunt-mcp.atenix.workers.dev/mcp",
+        github: "https://github.com/ATANU0023",
+      },
+      kanji: "求職支援陣",
     },
     {
       id: "atenix",
