@@ -1,4 +1,4 @@
-import React, { useRef, lazy, Suspense } from 'react';
+import React, { useRef, useState, lazy, Suspense } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import SakugaButton from './sakuga/SakugaButton';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
@@ -37,8 +37,9 @@ const itemVariants = {
   },
 };
 
-export default function Hero({ onOpenCV }) {
+export default function Hero({ onOpenCV, onModelProgress, onModelLoaded }) {
   const heroRef = useRef(null);
+  const [waveTick, setWaveTick] = useState(0);
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ['start start', 'end start'],
@@ -108,11 +109,50 @@ export default function Hero({ onOpenCV }) {
 
             <motion.h1
               variants={itemVariants}
-              className="display text-[clamp(4.25rem,11vw,9.25rem)] leading-[0.89] tracking-tight text-white select-none"
+              onMouseEnter={() => setWaveTick((t) => t + 1)}
+              className="display text-[clamp(4.25rem,11vw,9.25rem)] leading-[0.89] tracking-tight text-white select-none cursor-default"
             >
-              <span className="block">{firstName}</span>
-              <span className="block outline-text-paper sm:ml-[clamp(0rem,3.5vw,4rem)]">
-                {lastName}
+              <span className="block">
+                {firstName.split('').map((ch, i) => (
+                  <motion.span
+                    key={`f-${i}-${waveTick}`}
+                    className="inline-block"
+                    initial={waveTick > 0 ? { y: 0, rotate: 0 } : false}
+                    animate={
+                      waveTick > 0
+                        ? { y: [0, -10, 0], rotate: [0, -3, 0] }
+                        : { y: 0, rotate: 0 }
+                    }
+                    transition={{
+                      duration: 0.42,
+                      delay: i * 0.035,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                  >
+                    {ch}
+                  </motion.span>
+                ))}
+              </span>
+              <span className="block outline-text-paper">
+                {lastName.split('').map((ch, i) => (
+                  <motion.span
+                    key={`l-${i}-${waveTick}`}
+                    className="inline-block"
+                    initial={waveTick > 0 ? { y: 0, rotate: 0 } : false}
+                    animate={
+                      waveTick > 0
+                        ? { y: [0, -10, 0], rotate: [0, 3, 0] }
+                        : { y: 0, rotate: 0 }
+                    }
+                    transition={{
+                      duration: 0.45,
+                      delay: (firstName.length + i) * 0.032,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                  >
+                    {ch === ' ' ? '\u00A0' : ch}
+                  </motion.span>
+                ))}
               </span>
             </motion.h1>
 
@@ -224,7 +264,7 @@ export default function Hero({ onOpenCV }) {
                   </div>
                 }
               >
-                <DesktopPC3D />
+                <DesktopPC3D onProgress={onModelProgress} onLoaded={onModelLoaded} />
               </Suspense>
             </div>
           </motion.div>

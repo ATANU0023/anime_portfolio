@@ -3,10 +3,15 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
-export default function DesktopPC3D() {
+export default function DesktopPC3D({ onProgress, onLoaded }) {
   const mountRef = useRef(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+
+  const onProgressRef = useRef(onProgress);
+  const onLoadedRef = useRef(onLoaded);
+  onProgressRef.current = onProgress;
+  onLoadedRef.current = onLoaded;
 
   useEffect(() => {
     const container = mountRef.current;
@@ -60,7 +65,22 @@ export default function DesktopPC3D() {
     controls.maxPolarAngle = Math.PI / 2.05;
 
     let modelGroup = null;
-    const loader = new GLTFLoader();
+    const manager = new THREE.LoadingManager();
+    manager.onProgress = (_url, loaded, total) => {
+      if (total > 0 && onProgressRef.current) {
+        onProgressRef.current(Math.min(99, Math.round((loaded / total) * 100)));
+      }
+    };
+    manager.onLoad = () => {
+      if (onProgressRef.current) onProgressRef.current(100);
+      setLoading(false);
+      if (onLoadedRef.current) onLoadedRef.current();
+    };
+    manager.onError = () => {
+      if (onLoadedRef.current) onLoadedRef.current();
+    };
+
+    const loader = new GLTFLoader(manager);
     loader.load(
       '/desktop_pc/scene.gltf',
       (gltf) => {
@@ -88,13 +108,12 @@ export default function DesktopPC3D() {
         modelGroup.add(model);
         modelGroup.rotation.y = -0.35;
         scene.add(modelGroup);
-
-        setLoading(false);
       },
       undefined,
       () => {
         setError(true);
         setLoading(false);
+        if (onLoadedRef.current) onLoadedRef.current();
       }
     );
 

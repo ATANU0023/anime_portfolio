@@ -16,6 +16,10 @@ export default function App() {
   const [toastMessage, setToastMessage] = useState(null);
   const [motionEnabled, setMotionEnabled] = useState(true);
   const [cvOpen, setCvOpen] = useState(false);
+  const [targetProgress, setTargetProgress] = useState(12);
+  const [displayCount, setDisplayCount] = useState(0);
+  const [modelLoaded, setModelLoaded] = useState(false);
+  const [loaderVisible, setLoaderVisible] = useState(true);
   const [theme, setTheme] = useState(() => {
     if (typeof window !== 'undefined') {
       return localStorage.getItem('ap-theme') || 'blood';
@@ -27,6 +31,37 @@ export default function App() {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('ap-theme', theme);
   }, [theme]);
+
+  // Smoothly animate loader counter up to real 3D model progress
+  useEffect(() => {
+    if (!loaderVisible) return;
+    const target = modelLoaded ? 100 : targetProgress;
+    const interval = setInterval(() => {
+      setDisplayCount((prev) => {
+        if (prev >= target) return prev;
+        const step = modelLoaded ? Math.max(2, Math.ceil((100 - prev) * 0.28)) : 1;
+        return Math.min(target, prev + step);
+      });
+    }, 24);
+    return () => clearInterval(interval);
+  }, [targetProgress, modelLoaded, loaderVisible]);
+
+  // Dismiss loader cleanly once counter reaches 100
+  useEffect(() => {
+    if (modelLoaded && displayCount >= 100 && loaderVisible) {
+      const t = setTimeout(() => setLoaderVisible(false), 180);
+      return () => clearTimeout(t);
+    }
+  }, [modelLoaded, displayCount, loaderVisible]);
+
+  // Safety fallback so loader never hangs on slow networks
+  useEffect(() => {
+    const fallback = setTimeout(() => {
+      setTargetProgress(100);
+      setModelLoaded(true);
+    }, 6000);
+    return () => clearTimeout(fallback);
+  }, []);
 
   useEffect(() => {
     if (!cvOpen) return;
@@ -73,6 +108,34 @@ export default function App() {
   return (
     <MotionConfig reducedMotion={motionEnabled ? 'user' : 'always'}>
       <div className="relative min-h-screen bg-[var(--paper)] text-[var(--ink)]">
+        {/* Editorial Page Loader (000 -> 100 Counter until 3D PC Loads) */}
+        <AnimatePresence>
+          {loaderVisible && (
+            <motion.div
+              initial={{ opacity: 1 }}
+              exit={{ y: '-100%' }}
+              transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
+              className="fixed inset-0 z-[150] bg-[var(--paper)] text-[var(--ink)] px-[var(--gut)] pb-6 flex flex-col justify-end select-none"
+              aria-live="polite"
+            >
+              <div className="border-t-2 border-[var(--ink)] pt-5 flex items-end justify-between gap-8">
+                <div className="space-y-1">
+                  <p className="label text-[var(--mute)]">
+                    Inking page 01...
+                  </p>
+                  <p className="font-mono text-[11px] uppercase tracking-widest opacity-60">
+                    Initializing 3D Workspace Rig
+                  </p>
+                </div>
+
+                <p className="display tabular-nums text-[clamp(3.5rem,11vw,9rem)] leading-[0.86]">
+                  {String(displayCount).padStart(3, '0')}
+                </p>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
         {/* Subtle Paper Grain */}
         <GlobalAnimeBackdrop />
 
@@ -90,7 +153,14 @@ export default function App() {
 
         {/* Editorial Volume Chapters */}
         <main>
-          <Hero onOpenCV={() => setCvOpen(true)} />
+          <Hero
+            onOpenCV={() => setCvOpen(true)}
+            onModelProgress={(pct) => setTargetProgress((prev) => Math.max(prev, pct))}
+            onModelLoaded={() => {
+              setTargetProgress(100);
+              setModelLoaded(true);
+            }}
+          />
           <QuestLog />
           <JutsuTree />
           <CharacterSheet />
