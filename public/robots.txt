@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://anime-portfolio-atanu.vercel.app/sitemap.xml
+Sitemap: https://anime-portfolio-ten.vercel.app/sitemap.xml
