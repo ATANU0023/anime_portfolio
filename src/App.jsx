@@ -19,7 +19,12 @@ export default function App() {
   const [targetProgress, setTargetProgress] = useState(12);
   const [displayCount, setDisplayCount] = useState(0);
   const [modelLoaded, setModelLoaded] = useState(false);
-  const [loaderVisible, setLoaderVisible] = useState(true);
+  const [loaderVisible, setLoaderVisible] = useState(() => {
+    if (typeof navigator !== 'undefined' && /bot|googlebot|crawler|spider|bingbot/i.test(navigator.userAgent)) {
+      return false;
+    }
+    return true;
+  });
   const [theme, setTheme] = useState(() => {
     if (typeof window !== 'undefined') {
       return localStorage.getItem('ap-theme') || 'blood';
