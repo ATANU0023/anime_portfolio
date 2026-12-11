@@ -1,6 +1,7 @@
 import React, { useRef, useState, lazy, Suspense } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import SakugaButton from './sakuga/SakugaButton';
+import ParticleCloak from './ParticleCloak';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 const DesktopPC3D = lazy(() => import('./DesktopPC3D'));
@@ -60,18 +61,25 @@ export default function Hero({ onOpenCV, onModelProgress, onModelLoaded }) {
       <section
         ref={heroRef}
         id="hero"
-        className="relative isolate min-h-[100svh] bg-[var(--accent)] text-white px-[var(--gut)] pt-[calc(var(--bar-h)+2.5rem)] pb-[clamp(3.5rem,7svh,5.5rem)] flex items-center overflow-hidden"
+        className="relative isolate min-h-[100svh] bg-[var(--accent)] text-white px-[var(--gut)] pt-[calc(var(--bar-h)+2.5rem)] pb-[clamp(3.5rem,7svh,5.5rem)] flex items-center overflow-hidden cursor-none"
       >
-        {/* Subtle Halftone Dot Texture */}
-        <motion.div
-          style={{
-            y: bgY,
-            backgroundImage: 'radial-gradient(#ffffff 1.25px, transparent 1.4px)',
-            backgroundSize: '8px 8px',
-          }}
-          className="pointer-events-none absolute inset-0 opacity-[0.14]"
+        {/* Interactive Particle Cloak Background (Parts on pointer, Lissajous drift at rest) */}
+        <ParticleCloak hostRef={heroRef} />
+
+        {/* Subtle Gradient-Clipped Editorial Watermark Revealed Beneath the Cloak */}
+        <div
+          className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden select-none opacity-[0.14]"
           aria-hidden="true"
-        />
+        >
+          <div className="text-center px-6">
+            <p className="display text-[clamp(3.5rem,11vw,9.5rem)] leading-none tracking-tight bg-gradient-to-r from-white via-white/80 to-white/30 bg-clip-text text-transparent">
+              SYSTEM ARCHITECT
+            </p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-white/75 mt-2">
+              DISTRIBUTED BACKENDS · AI WORKFLOWS · VOL. 01
+            </p>
+          </div>
+        </div>
 
         {/* Light Radial Luminance Glow (Vibrant, Not Dark/Muddy) */}
         <div
